@@ -1,0 +1,30 @@
+name: EepyDisconnect
+version: '${version}'
+main: at.eepy.disconnect.EepyDisconnect
+api-version: '${apiVersion}'
+description: Styled ban, kick and disconnect screens for eepy - mc.eepy.at
+author: eepy
+website: https://eepy.at
+
+# Commands are registered with Paper's Brigadier API, see DisconnectCommand.
+permissions:
+  eepydisconnect.admin:
+    description: Full access to all EepyDisconnect commands.
+    default: op
+    children:
+      eepydisconnect.reload: true
+      eepydisconnect.preview: true
+      eepydisconnect.debug: true
+      eepydisconnect.test: true
+  eepydisconnect.reload:
+    description: Reload the configuration and templates.
+    default: op
+  eepydisconnect.preview:
+    description: List templates and preview them in chat.
+    default: op
+  eepydisconnect.debug:
+    description: Show technical information.
+    default: op
+  eepydisconnect.test:
+    description: Disconnect yourself with a template to see the real screen (never bans).
+    default: op

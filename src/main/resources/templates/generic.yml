@@ -1,0 +1,23 @@
+# Generic: technical disconnects (timeout, invalid packets, ...). {reason} is the original message.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {reason}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<neutral><bold>DISCONNECTED</bold></neutral>"
+  - "<text>{reason}</text>"
+  - ""
+  - "<subtle>Please try to reconnect.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

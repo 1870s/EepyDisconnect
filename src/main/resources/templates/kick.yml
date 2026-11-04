@@ -1,0 +1,25 @@
+# Kick: a staff member used /kick. Vanilla does not tell who kicked, so {staff} is unknown here.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {reason}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<warn><bold>KICKED</bold></warn>"
+  - "<text>You have been removed from the server.</text>"
+  - ""
+  - "<muted>Reason</muted>  <highlight>{reason}</highlight>"
+  - ""
+  - "<subtle>You may reconnect unless told otherwise.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

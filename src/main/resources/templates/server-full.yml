@@ -1,0 +1,23 @@
+# Server full: every slot is taken.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {online} {max}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<warn><bold>SERVER FULL</bold></warn>"
+  - "<text>Every slot is taken right now.</text>"
+  - ""
+  - "<subtle>Please try again in a few minutes.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

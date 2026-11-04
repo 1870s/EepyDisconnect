@@ -1,0 +1,23 @@
+# Whitelist: not on the whitelist (join attempt or removed while online).
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<primary><bold>WHITELIST ONLY</bold></primary>"
+  - "<text>You are not on the whitelist of this server.</text>"
+  - ""
+  - "<subtle>Want to play? Ask us on Discord.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

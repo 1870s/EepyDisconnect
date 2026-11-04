@@ -1,0 +1,81 @@
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │                        E e p y D i s c o n n e c t                       │
+# │       ban, kick and disconnect screens for mc.eepy.at · eepy design      │
+# ╰──────────────────────────────────────────────────────────────────────────╯
+#
+# EepyDisconnect only changes how a disconnect LOOKS. Who is banned, kicked or
+# refused is decided by Minecraft (or other plugins) exactly as before; this
+# plugin never adds, removes or changes bans and never lets anyone in.
+#
+# The screens live in plugins/EepyDisconnect/templates/. Texts use MiniMessage:
+# https://docs.advntr.dev/minimessage/format.html
+#
+# The disconnect screen of a normal client shows plain lines, centred, in the
+# vanilla font. Colours, gradients, bold/italic and symbols work; clicks and
+# hovers do not. Long lines are wrapped by the client, so keep lines short
+# (about 45 characters) for small windows.
+#
+# Apply changes with /eepydisconnect reload. A file with a YAML error is
+# rejected and its previous version stays active.
+
+config-version: 1
+
+branding:
+  server-name: "eepy"
+  ip: "mc.eepy.at"
+  website: "eepy.at"
+  discord: "dsc.gg/muezza"
+
+# The eepy palette, every entry is a colour tag, e.g. <primary>text</primary>.
+# The disconnect screen shows text on the bright, blurred title panorama
+# without a dark overlay, so body text and labels are lighter here than in
+# EepyTab/EepyMOTD to stay readable.
+palette:
+  primary: "#B98CFF"     # violet
+  deep: "#7D62C9"        # deep purple
+  secondary: "#8DB6FF"   # soft blue
+  highlight: "#FFFFFF"   # white, values
+  text: "#F3EEFF"        # body text
+  muted: "#E0D6FA"       # labels
+  subtle: "#D2C8EE"      # hints
+  line: "#6F63A8"        # dividers
+  ban: "#FF8FA3"         # soft red, permanent bans
+  temp: "#FFB86B"        # soft orange, temporary bans
+  warn: "#FFD48A"        # yellow, warnings
+  neutral: "#B8B3C8"     # technical disconnects
+
+# Reusable pieces, written as {header}, {separator}, {footer} and {appeal}
+# inside templates. Change them here to restyle every screen at once.
+components:
+  header: "<gradient:#B58BFF:#7FA8FF><bold>✦   e e p y   ✦</bold></gradient>"
+  separator: "<line><st>                                        </st></line>"
+  footer: "<muted>Discord</muted> <primary>{discord}</primary>   <line>·</line>   <muted>Website</muted> <secondary>{website}</secondary>"
+  appeal: "<subtle>Think this is a mistake? Appeal on our Discord.</subtle>"
+
+placeholders:
+  # Time zone and formats for {date}, {created} and {expires}.
+  timezone: "Europe/Vienna"
+  date-format: "dd.MM.yyyy HH:mm"
+  # Shown when a value is not known. Lines marked with [staff], [ban_id], ...
+  # are hidden completely instead (see the templates).
+  defaults:
+    reason: "No reason given"
+    staff: "Staff"
+  # Ban sources that mean "no real moderator", e.g. bans from the console.
+  # {staff} counts as unknown for these, so a [staff] line is hidden.
+  hidden-staff-names: ["Server", "Console", "CONSOLE", "Rcon"]
+
+behaviour:
+  # Template for players who are not on the whitelist: "whitelist" or
+  # "maintenance" (if you use the whitelist while working on the server).
+  whitelist-template: whitelist
+  # Restyle technical disconnects (timeouts, invalid packets, ...) with the
+  # neutral "generic" template. The original message is kept as {reason}.
+  restyle-technical: true
+  # Restyle kicks done by other plugins (cause PLUGIN). Off by default:
+  # those messages can be security relevant (anti-cheat, login plugins) and
+  # are usually designed by that plugin already.
+  restyle-plugin-kicks: false
+  # Also restyle a login refusal from another plugin when Minecraft's own ban
+  # list confirms an active ban for the player (e.g. EssentialsX /tempban).
+  restyle-confirmed-bans: true

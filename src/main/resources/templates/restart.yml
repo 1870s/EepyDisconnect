@@ -1,0 +1,23 @@
+# Restart: the server restarts (/restart).
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<secondary><bold>RESTARTING</bold></secondary>"
+  - "<text>The server is restarting.</text>"
+  - ""
+  - "<subtle>You can rejoin in about a minute.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

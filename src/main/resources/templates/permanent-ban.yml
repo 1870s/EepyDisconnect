@@ -1,0 +1,28 @@
+# Permanent ban: shown when a permanently banned player tries to join, and when they are banned while online.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {reason} {staff} {created} {ban_id}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<ban><bold>PERMANENTLY BANNED</bold></ban>"
+  - "<text>Your access to this server has been revoked.</text>"
+  - ""
+  - "<muted>Reason</muted>  <highlight>{reason}</highlight>"
+  - "[staff] <muted>Banned by</muted>  <text>{staff}</text>"
+  - "[created] <muted>Since</muted>  <text>{created}</text>"
+  - "[ban_id] <muted>Ban ID</muted>  <text>#{ban_id}</text>"
+  - ""
+  - "{appeal}"
+  - ""
+  - "{separator}"
+  - "{footer}"

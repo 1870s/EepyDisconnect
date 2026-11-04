@@ -1,0 +1,29 @@
+# Temporary ban: a ban with an expiry date. The remaining time is calculated from the stored expiry.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {reason} {staff} {created} {expires} {duration} {remaining} {ban_id}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<temp><bold>TEMPORARILY BANNED</bold></temp>"
+  - "<text>You can't join the server right now.</text>"
+  - ""
+  - "<muted>Reason</muted>  <highlight>{reason}</highlight>"
+  - "<muted>Time left</muted>  <temp>{remaining}</temp>"
+  - "<muted>Ends</muted>  <text>{expires}</text>"
+  - "[staff] <muted>Banned by</muted>  <text>{staff}</text>"
+  - "[ban_id] <muted>Ban ID</muted>  <text>#{ban_id}</text>"
+  - ""
+  - "{appeal}"
+  - ""
+  - "{separator}"
+  - "{footer}"

@@ -1,0 +1,12 @@
+# EepyDisconnect · command messages (MiniMessage)
+
+prefix: "<gradient:#C9A6FF:#8DB6FF><bold>eepy</bold></gradient> <line>»</line> "
+
+reload-success: "<prefix><text>Reloaded</text> <subtle>in <ms>ms · <enabled>/<total> templates enabled.</subtle>"
+reload-warnings: "<prefix><warn><count> warning(s) while loading. See the console for details.</warn>"
+reload-failed: "<prefix><ban>Could not reload <file>:</ban> <text><error></text> <subtle>The previous version stays active.</subtle>"
+unknown-template: "<prefix><ban>Unknown template</ban> <text><template></text><subtle>. Available: <templates></subtle>"
+template-disabled: "<prefix><subtle>Note: <template> is disabled, players would see the original message.</subtle>"
+preview-header: "<prefix><text>Preview of</text> <primary><template></primary> <subtle>(sample values, the real screen is centred)</subtle>"
+test-confirm: "<prefix><warn>This disconnects you with the</warn> <primary><template></primary> <warn>screen. Nothing is banned.</warn> <subtle>Run</subtle> <text>/eepydisconnect test <template> confirm</text> <subtle>to continue.</subtle>"
+player-only: "<prefix><ban>Only players can test their own screen.</ban>"

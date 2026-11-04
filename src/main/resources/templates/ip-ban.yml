@@ -1,0 +1,26 @@
+# IP ban: the player's address is banned (vanilla /ban-ip). Expiring IP bans show {remaining} and {expires}.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date} {reason} {staff} {created} {expires} {duration} {remaining}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<ban><bold>CONNECTION BLOCKED</bold></ban>"
+  - "<text>Your network is banned from this server.</text>"
+  - ""
+  - "<muted>Reason</muted>  <highlight>{reason}</highlight>"
+  - "[expires] <muted>Ends</muted>  <text>{expires}</text>"
+  - ""
+  - "{appeal}"
+  - ""
+  - "{separator}"
+  - "{footer}"

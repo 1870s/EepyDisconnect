@@ -1,0 +1,23 @@
+# AFK: disconnected for being idle (server.properties player-idle-timeout).
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<neutral><bold>AWAY FROM KEYBOARD</bold></neutral>"
+  - "<text>You were disconnected for being inactive.</text>"
+  - ""
+  - "<subtle>No worries, you can reconnect any time.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"

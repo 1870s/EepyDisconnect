@@ -1,0 +1,24 @@
+# Shutdown: the server stops (/stop or console). Paper disables plugins before it
+# disconnects players, so EepyDisconnect shows this screen while it is being disabled.
+#
+# One list entry per line; the client centres every line. Use "" for an empty line.
+# A line starting with [name] is only shown when that value is known,
+# e.g. "[staff] <muted>Banned by</muted> {staff}".
+#
+# Placeholders: {player} {server} {website} {discord} {ip} {date}
+# Building blocks from config.yml: {header} {separator} {footer} {appeal}
+
+# false = keep the original message for this case.
+enabled: true
+
+lines:
+  - ""
+  - "{header}"
+  - ""
+  - "<secondary><bold>SERVER CLOSED</bold></secondary>"
+  - "<text>The server is shutting down.</text>"
+  - ""
+  - "<subtle>Check our Discord for news.</subtle>"
+  - ""
+  - "{separator}"
+  - "{footer}"
